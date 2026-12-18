@@ -1,0 +1,216 @@
+/* ===== From-scratch stylesheet — Apple-inspired ===== */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background-color: #fbfbfd;          /* custom background color (soft off-white) */
+    color: #1d1d1f;                      /* font color */
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif; /* font family */
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: #0066cc; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Layout containers ---------- */
+.container { width: min(1080px, 90%); margin: 0 auto; }
+.container.narrow { width: min(760px, 90%); }
+.center { text-align: center; }
+
+/* ---------- Sticky frosted nav ---------- */
+.nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(251, 251, 253, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.nav-inner {
+    width: min(1080px, 90%);
+    margin: 0 auto;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand { color: #1d1d1f; font-weight: 600; font-size: 0.95rem; }
+.nav-links { display: flex; gap: 1.75rem; }
+.nav-links a { color: #424245; font-size: 0.8rem; }
+.nav-links a:hover { color: #000; text-decoration: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+    background: linear-gradient(180deg, #000000 0%, #1d1d1f 100%);
+    color: #f5f5f7;
+    text-align: center;
+    padding: 6rem 0 0;
+    overflow: hidden;
+    scroll-margin-top: 48px;
+}
+.hero-text { width: min(820px, 90%); margin: 0 auto; }
+.hero h1 {
+    margin: 0.25rem 0 0.5rem;
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+.subhead { color: #a1a1a6; font-size: clamp(1.15rem, 2.2vw, 1.6rem); margin: 0 0 2rem; }
+.hero-image { width: min(1000px, 92%); margin: 3.5rem auto 0; }
+.hero-image img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 28px 28px 0 0;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #bf4800;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+.hero .eyebrow { color: #f5a623; }
+
+.cta-row { display: flex; gap: 1.75rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.btn {
+    background: #0071e3;
+    color: #fff;
+    padding: 0.7rem 1.4rem;
+    border-radius: 980px;
+    font-size: 1rem;
+}
+.btn:hover { background: #0077ed; text-decoration: none; }
+.link-arrow { font-size: 1.05rem; }
+.link-arrow::after { content: " ›"; }
+.hero .link-arrow, .dark .link-arrow { color: #2997ff; }
+
+/* ---------- Jump bar ---------- */
+.jump-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2.25rem;
+    padding: 1rem;
+    background: #f5f5f7;
+    border-bottom: 1px solid #e5e5ea;
+    flex-wrap: wrap;
+}
+.jump-bar a { color: #1d1d1f; font-size: 0.85rem; }
+
+/* ---------- Sections ---------- */
+.section { padding: 7rem 0; scroll-margin-top: 48px; }
+.section.light { background: #fbfbfd; }
+.section.gray { background: #f5f5f7; }
+.section.dark { background: #000000; color: #f5f5f7; }
+.section.dark .lead { color: #a1a1a6; }
+.section.dark .eyebrow { color: #f5a623; }
+
+h2 {
+    margin: 0.4rem 0 1.25rem;
+    font-size: clamp(2.2rem, 5vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.lead { font-size: clamp(1.1rem, 1.8vw, 1.4rem); color: #6e6e73; line-height: 1.55; }
+
+/* ---------- Watch cards (ordered list with nested unordered lists) ---------- */
+.watch-list {
+    list-style: none;
+    counter-reset: watch;
+    padding: 0;
+    margin: 4rem 0 3rem;
+    display: grid;
+    gap: 1.75rem;
+}
+.watch-card {
+    counter-increment: watch;
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.watch-card:hover { transform: translateY(-4px) scale(1.005); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1); }
+.watch-card img { width: 100%; height: 280px; object-fit: cover; background: #e8e8ed; }
+.card-body { padding: 2rem 2.25rem; position: relative; }
+.card-body::before {
+    content: "0" counter(watch);
+    display: block;
+    color: #86868b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+}
+.card-body h3 { margin: 0 0 0.5rem; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f; }
+.card-body p { margin: 0 0 1.25rem; color: #6e6e73; font-size: 1.05rem; }
+
+.specs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.specs li {
+    background: #f5f5f7;
+    color: #1d1d1f;
+    font-size: 0.82rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 980px;
+}
+
+@media (min-width: 760px) {
+    .watch-card { grid-template-columns: 42% 1fr; align-items: center; }
+    .watch-card img { height: 100%; min-height: 300px; }
+    .watch-card:nth-child(even) img { order: 2; }
+}
+
+/* ---------- Video & Tableau ---------- */
+.video-frame {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    margin-top: 3rem;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #1d1d1f;
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.tableau-frame {
+    margin: 3rem auto 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #f5f5f7;
+    padding: 1.5rem;                 /* equal padding on all sides */
+    display: flex;
+    justify-content: center;         /* center the chart horizontally */
+}
+tableau-viz {
+    display: block;
+    width: 100%;
+    height: clamp(520px, 62vw, 760px);  /* keeps a balanced ~16:10 shape */
+}
+tableau-viz iframe { display: block; margin: 0 auto; }
+
+/* ---------- Footer ---------- */
+.footer {
+    background: #f5f5f7;
+    color: #6e6e73;
+    font-size: 0.8rem;
+    padding: 2rem 0;
+    border-top: 1px solid #d2d2d7;
+    text-align: center;
+}
+.footer p { margin: 0.3rem 0; }
+
+@media (max-width: 600px) {
+    .nav-links { gap: 1rem; }
+    .brand { display: none; }
+    .section { padding: 4.5rem 0; }
+}
